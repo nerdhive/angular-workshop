@@ -1,1 +1,3 @@
-<app-book-card [content]="book" (detailClick)="navigate($event)"></app-book-card>
+@for (book of books; track book.title) {
+  <app-book-card [content]="book" (detailClick)="navigate($event)"></app-book-card>
+}
