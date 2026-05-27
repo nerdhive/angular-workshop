@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { BookCardComponent } from './book-card/book-card.component';
+import { Book } from './book';
 
 @Component({
   selector: 'app-root',
@@ -8,9 +9,9 @@ import { BookCardComponent } from './book-card/book-card.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  book = {
+  book: Book = {
     title: 'How to win friends',
     author: 'Dale Carnegie',
-    abstract: 'In this book ...'
+    abstract: 'In this book ...',
   };
 }

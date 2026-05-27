@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { Book } from '../book';
 
 @Component({
   selector: 'app-book-card',
@@ -12,5 +13,5 @@ export class BookCardComponent {
     fontSize: '20px'
   };
 
-  content = input<any>();
+  content = input.required<Book>();
 }
