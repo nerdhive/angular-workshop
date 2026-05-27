@@ -14,4 +14,10 @@ export class BookCardComponent {
   };
 
   content = input.required<Book>();
+
+  protected handleDetailClick(event: PointerEvent) {
+    console.log(event);
+    //event.preventDefault()
+    event.stopPropagation()
+  }
 }
