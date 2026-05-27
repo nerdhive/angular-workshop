@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Book } from '../book';
 
 @Component({
@@ -14,10 +14,11 @@ export class BookCardComponent {
   };
 
   content = input.required<Book>();
+  detailClick = output<Book>();
 
   protected handleDetailClick(event: PointerEvent) {
     console.log(event);
-    //event.preventDefault()
-    event.stopPropagation()
+    event.preventDefault()
+    this.detailClick.emit(this.content());
   }
 }
