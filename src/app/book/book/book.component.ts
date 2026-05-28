@@ -5,21 +5,27 @@ import { InputComponent } from '../../shared/input/input.component';
 import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { Subscription } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-book',
-  imports: [BookCardComponent, BookFilterPipe, InputComponent],
+  imports: [BookCardComponent, BookFilterPipe, InputComponent, AsyncPipe],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss',
   providers: [BookApiService]
 })
-export class BookComponent implements OnInit, OnDestroy {
+export class BookComponent {
   private bookApiService = inject(BookApiService);
-  books: Book[] = [];
+  protected books$ = this.bookApiService.getAll();
   protected bookSearchTerm: string = '';
-  protected subscription = Subscription.EMPTY;
   constructor() {
     console.log('created', this.constructor.name);
+  }
+  ngOnInit() {
+    console.log('ngOnInit', this.constructor.name);
+  }
+  ngOnDestroy() {
+    console.log('ngOnDestroy', this.constructor.name);
   }
   ngOnChanges() {
     console.log('ngOnChanges', this.constructor.name);
@@ -29,16 +35,6 @@ export class BookComponent implements OnInit, OnDestroy {
   }
   ngAfterViewChecked() {
     console.log('ngAfterViewChecked', this.constructor.name);
-  }
-
-  ngOnInit(): void {
-    console.log('ngOnInit', this.constructor.name);
-    this.subscription = this.bookApiService.getAll().subscribe(books => (this.books = books));
-  }
-
-  ngOnDestroy(): void {
-    console.log('ngOnDestroy', this.constructor.name);
-    this.subscription.unsubscribe();
   }
 
   protected navigate($event: Book) {
