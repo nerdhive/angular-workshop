@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BookComponent } from './book/book/book.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   imports: [BookComponent],
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   constructor() {
@@ -25,5 +26,8 @@ export class AppComponent {
   }
   ngAfterViewChecked() {
     console.log('ngAfterViewChecked', this.constructor.name);
+  }
+  ngDoCheck() {
+    console.log('ngDoCheck', this.constructor.name);
   }
 }
