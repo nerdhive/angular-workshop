@@ -9,7 +9,8 @@ import { BookApiService } from '../book-api.service';
   selector: 'app-book',
   imports: [BookCardComponent, BookFilterPipe, InputComponent],
   templateUrl: './book.component.html',
-  styleUrl: './book.component.scss'
+  styleUrl: './book.component.scss',
+  providers: [BookApiService]
 })
 export class BookComponent {
   private bookApiService = inject(BookApiService);
