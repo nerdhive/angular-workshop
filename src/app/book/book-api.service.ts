@@ -17,7 +17,6 @@ export class BookApiService {
     return this.httpClient.get<Book[]>(this.baseUrl).pipe(
       map(books => books.slice(0, 3)),
       tap(books => console.log('loaded', books)),
-      share()
     );
   }
 }

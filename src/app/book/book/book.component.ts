@@ -6,6 +6,7 @@ import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { Subscription } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-book',
@@ -16,7 +17,9 @@ import { AsyncPipe } from '@angular/common';
 })
 export class BookComponent {
   private bookApiService = inject(BookApiService);
-  protected books$ = this.bookApiService.getAll();
+  protected books = toSignal(this.bookApiService.getAll(), {
+    initialValue: []
+  });
   protected bookSearchTerm: string = '';
   constructor() {
     console.log('created', this.constructor.name);
