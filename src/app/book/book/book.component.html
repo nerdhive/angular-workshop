@@ -1,0 +1,5 @@
+<app-input (valueChanged)="search($event)"></app-input>
+
+@for (book of books | bookFilter: bookSearchTerm; track book.title) {
+  <app-book-card [content]="book" (detailClick)="navigate($event)"></app-book-card>
+}
