@@ -18,12 +18,26 @@ export class BookComponent implements OnInit, OnDestroy {
   books: Book[] = [];
   protected bookSearchTerm: string = '';
   protected subscription = Subscription.EMPTY;
+  constructor() {
+    console.log('created', this.constructor.name);
+  }
+  ngOnChanges() {
+    console.log('ngOnChanges', this.constructor.name);
+  }
+  ngAfterViewInit() {
+    console.log('ngAfterViewInit', this.constructor.name);
+  }
+  ngAfterViewChecked() {
+    console.log('ngAfterViewChecked', this.constructor.name);
+  }
 
   ngOnInit(): void {
+    console.log('ngOnInit', this.constructor.name);
     this.subscription = this.bookApiService.getAll().subscribe(books => (this.books = books));
   }
 
   ngOnDestroy(): void {
+    console.log('ngOnDestroy', this.constructor.name);
     this.subscription.unsubscribe();
   }
 
