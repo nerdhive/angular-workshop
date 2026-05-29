@@ -5,6 +5,7 @@ import { BookDetailComponent } from './book-detail/book-detail.component';
 import { BookListComponent } from './book-list/book-list.component';
 import { BookApiService } from './book-api.service';
 import { confirmLeaveGuard } from './confirm-leave.guard';
+import { bookResolveGuard } from './book-resolve.guard';
 
 export const bookRoutes: Routes = [
   {
@@ -20,7 +21,10 @@ export const bookRoutes: Routes = [
         path: 'detail/:isbn',
         loadComponent: () =>
           import('./book-detail/book-detail.component').then(m => m.BookDetailComponent),
-        canDeactivate: [confirmLeaveGuard]
+        canDeactivate: [confirmLeaveGuard],
+        resolve: {
+          book: bookResolveGuard
+        }
       }
     ]
   }

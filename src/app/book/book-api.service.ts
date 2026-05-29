@@ -23,7 +23,7 @@ export class BookApiService {
   getBookByIsbn(isbn: string): Observable<Book | null> {
     console.log('getAll');
     return this.httpClient.get<Book>(`${this.baseUrl}/${isbn}`).pipe(
-      delay(2_000),
+      //delay(2_000),
       catchError(err => {
         if (err instanceof HttpErrorResponse && err.status === 404) {
           return of(null);
