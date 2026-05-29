@@ -1,22 +1,35 @@
 import { inject, Injectable } from '@angular/core';
 import { Book } from './book';
-import { map, Observable, of, share, tap } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { catchError, delay, map, Observable, of, share, tap, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 @Injectable()
 export class BookApiService {
   private httpClient = inject(HttpClient);
-  private baseUrl = 'http://localhost:4730/books'
+  private baseUrl = 'http://localhost:4730/books';
 
   constructor() {
-    console.log('created')
+    console.log('created');
   }
 
   getAll(): Observable<Book[]> {
-    console.log('getAll')
+    console.log('getAll');
     return this.httpClient.get<Book[]>(this.baseUrl).pipe(
       map(books => books.slice(0, 3)),
-      tap(books => console.log('loaded', books)),
+      tap(books => console.log('loaded', books))
+    );
+  }
+
+  getBookByIsbn(isbn: string): Observable<Book | null> {
+    console.log('getAll');
+    return this.httpClient.get<Book>(`${this.baseUrl}/${isbn}`).pipe(
+      delay(2_000),
+      catchError(err => {
+        if (err instanceof HttpErrorResponse && err.status === 404) {
+          return of(null);
+        }
+        return throwError(() => err);
+      })
     );
   }
 }

@@ -7,6 +7,7 @@ import { BookApiService } from '../book-api.service';
 import { Subscription } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book',
@@ -17,6 +18,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class BookComponent {
   private bookApiService = inject(BookApiService);
+  private router = inject(Router);
   protected books = toSignal(this.bookApiService.getAll(), {
     initialValue: []
   });
@@ -42,6 +44,7 @@ export class BookComponent {
 
   protected navigate($event: Book) {
     console.log($event);
+    this.router.navigate(['/books/detail', $event.isbn]);
   }
 
   protected search($event: string) {
