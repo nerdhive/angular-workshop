@@ -1,0 +1,22 @@
+<h2>New</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit($event)">
+  <label class="form-field">
+    <span>ISBN</span>
+    <input formControlName="isbn" />
+  </label>
+
+  <label class="form-field">
+    <span>Title</span>
+    <input formControlName="title" />
+  </label>
+
+  <label class="form-field">
+    <span>Author</span>
+    <input formControlName="author" />
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="form.invalid">Save</button>
+  </div>
+</form>
