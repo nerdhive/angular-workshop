@@ -2,14 +2,24 @@ import { Routes } from '@angular/router';
 import { AboutComponent } from '../about/about.component';
 import { BookComponent } from './book/book.component';
 import { BookDetailComponent } from './book-detail/book-detail.component';
+import { BookListComponent } from './book-list/book-list.component';
+import { BookApiService } from './book-api.service';
 
 export const bookRoutes: Routes = [
   {
     path: '',
-    component: BookComponent
-  },
-  {
-    path: 'detail/:isbn',
-    loadComponent: () => import('./book-detail/book-detail.component').then(m => m.BookDetailComponent)
+    component: BookComponent,
+    providers: [BookApiService],
+    children: [
+      {
+        path: '',
+        component: BookListComponent
+      },
+      {
+        path: 'detail/:isbn',
+        loadComponent: () =>
+          import('./book-detail/book-detail.component').then(m => m.BookDetailComponent)
+      }
+    ]
   }
 ];

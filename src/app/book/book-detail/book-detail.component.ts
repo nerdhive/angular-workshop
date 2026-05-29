@@ -10,7 +10,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
   imports: [],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
-  providers: [BookApiService]
 })
 export class BookDetailComponent {
   private readonly route = inject(ActivatedRoute);
