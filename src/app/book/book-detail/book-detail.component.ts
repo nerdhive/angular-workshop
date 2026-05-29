@@ -18,7 +18,7 @@ export class BookDetailComponent {
   protected book: Book | null = null;
   protected loading = signal(false);
 
-  protected bookSignal = toSignal(
+  public bookSignal = toSignal(
     this.route.params.pipe(
       tap(() => (this.loading.set(true))),
       map(params => params['isbn']),
