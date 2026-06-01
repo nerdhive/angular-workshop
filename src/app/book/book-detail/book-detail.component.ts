@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, inject, input, Signal, signal } from '@angular/core';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
 import { filter, map, switchMap, tap } from 'rxjs';
@@ -7,12 +7,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-book-detail',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './book-detail.component.html',
-  styleUrl: './book-detail.component.scss',
+  styleUrl: './book-detail.component.scss'
 })
 export class BookDetailComponent {
-  public bookSignal = input.required<Book>({alias: 'book'});
+  public bookSignal = input.required<Book>({ alias: 'book' });
   //
   // public bookSignal: Signal<Book | null> = toSignal(inject(ActivatedRoute).data.pipe(
   //   map(data => data['book'])

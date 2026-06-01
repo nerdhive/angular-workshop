@@ -30,6 +30,15 @@ export const bookRoutes: Routes = [
         resolve: {
           book: bookResolveGuard
         }
+      },
+      {
+        path: 'edit/:isbn',
+        loadComponent: () =>
+          import('./book-edit/book-edit.component').then(m => m.BookEditComponent),
+        canDeactivate: [confirmLeaveGuard],
+        resolve: {
+          book: bookResolveGuard
+        }
       }
     ]
   }

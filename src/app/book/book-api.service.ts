@@ -36,4 +36,8 @@ export class BookApiService {
   createBook(book: Book): Observable<Book> {
     return this.httpClient.post<Book>(this.baseUrl, book);
   }
+
+  updateBook(isbn: string, updatedBook: Partial<Book>) {
+    return this.httpClient.patch<Book>(`${this.baseUrl}/${isbn}`, updatedBook);
+  }
 }

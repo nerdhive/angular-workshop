@@ -15,12 +15,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { validAuthorName } from '../validators/author.validator';
 import { uniqueIsbnFactory } from '../validators/unique-isbn.validator';
 
-interface BookForm {
-  title: FormControl<string>;
-  author: FormControl<string>;
-  isbn: FormControl<string>;
-}
-
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
 };

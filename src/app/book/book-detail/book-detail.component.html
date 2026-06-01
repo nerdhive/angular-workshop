@@ -5,6 +5,8 @@
   <p>{{ book?.abstract }}</p>
 
   <img [src]="book?.cover">
+
+  <a [routerLink]="['../..', 'edit', book?.isbn]">Edit</a>
 }
 
 <!--@if (loading()) {-->
