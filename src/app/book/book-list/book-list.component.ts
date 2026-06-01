@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book-list',
-  imports: [BookCardComponent, BookFilterPipe, InputComponent, AsyncPipe],
+  imports: [BookCardComponent, BookFilterPipe, InputComponent],
   templateUrl: './book-list.component.html',
   styleUrl: './book-list.component.scss',
 })

@@ -11,6 +11,8 @@ import { JsonPipe } from '@angular/common';
 import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { validAuthorName } from '../validators/author.validator';
+import { uniqueIsbnFactory } from '../validators/unique-isbn.validator';
 
 interface BookForm {
   title: FormControl<string>;
@@ -35,8 +37,12 @@ export class BookNewComponent {
   private formBuilder = inject(NonNullableFormBuilder);
   protected form: FormGroup<IForm<Book>> = this.formBuilder.group({
     title: ['', [Validators.required]],
-    author: ['', [Validators.required]],
-    isbn: ['', [Validators.required, Validators.minLength(3)]],
+    author: ['', [Validators.required, validAuthorName]],
+    isbn: [
+      '',
+      [Validators.required, Validators.minLength(3)],
+      [uniqueIsbnFactory(this.bookService)]
+    ],
     cover: ['', []],
     abstract: [
       {
@@ -48,6 +54,8 @@ export class BookNewComponent {
   });
 
   protected onSubmit($event: any) {
+    if (this.form.invalid) return;
+
     console.log($event);
     this.bookService.createBook(this.form.getRawValue()).subscribe({
       next: createdBook => {

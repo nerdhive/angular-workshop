@@ -10,13 +10,20 @@
     <input [formControlName]="'isbn'" />
 
     @let isbnFormControl = form.controls.isbn;
-    {{isbnFormControl.errors | json}}
+    @if(isbnFormControl.pending) {
+      <small>Validating ISBN...</small>
+    }
+    <!--    {{isbnFormControl.errors | json}}-->
     @if (isbnFormControl.touched && isbnFormControl.hasError('required')){
       <small>Please insert a valid ISBN. </small>
     }
     @if (isbnFormControl.touched && isbnFormControl.hasError('minlength')){
       @let minLength = isbnFormControl.errors?.['minlength'];
       <small>Please insert a valid ISBN with at least {{minLength.requiredLength}} characters. </small>
+    }
+    @if (isbnFormControl.touched && isbnFormControl.hasError('uniqueIsbn')){
+      @let uniqueIsbn = isbnFormControl.errors?.['uniqueIsbn'];
+      <small>Colliding isbn detected, title "{{uniqueIsbn.collidingTitle}}"</small>
     }
   </label>
 
@@ -32,6 +39,15 @@
   <label class="form-field">
     <span>Author</span>
     <input formControlName="author" />
+
+    @let authorFormControl = form.controls.author;
+    {{authorFormControl.errors | json}}
+    @if (authorFormControl.touched && authorFormControl.hasError('required')){
+      <small>Please insert a valid author. </small>
+    }
+    @if (authorFormControl.touched && authorFormControl.hasError('invalidAuthor')){
+      <small>Please use only letters and spaces. </small>
+    }
   </label>
 
   <div class="form-actions">

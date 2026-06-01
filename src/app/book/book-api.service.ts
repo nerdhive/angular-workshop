@@ -20,16 +20,16 @@ export class BookApiService {
     );
   }
 
-  getBookByIsbn(isbn: string): Observable<Book | null> {
+  getBookByIsbn(isbn: string): Observable<Book> {
     console.log('getAll');
     return this.httpClient.get<Book>(`${this.baseUrl}/${isbn}`).pipe(
       //delay(2_000),
-      catchError(err => {
-        if (err instanceof HttpErrorResponse && err.status === 404) {
-          return of(null);
-        }
-        return throwError(() => err);
-      })
+      // catchError(err => {
+      //   if (err instanceof HttpErrorResponse && err.status === 404) {
+      //     return of(null);
+      //   }
+      //   return throwError(() => err);
+      // })
     );
   }
 
