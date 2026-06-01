@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import {
   FormArray,
-  FormBuilder,
   FormControl,
   FormGroup,
   NonNullableFormBuilder,
@@ -13,7 +12,10 @@ import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { validAuthorName } from '../validators/author.validator';
-import { uniqueIsbnFactory } from '../validators/unique-isbn.validator';
+import {
+  BookModificationComponent,
+  createBookFormGroup
+} from '../book-modification/book-modification.component';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
@@ -25,7 +27,7 @@ type BookFormWithAuthors = IForm<Omit<Book, 'author'>> & {
 
 @Component({
   selector: 'app-book-new',
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule, BookModificationComponent],
   templateUrl: './book-new.component.html',
   styleUrl: './book-new.component.scss'
 })
@@ -34,37 +36,9 @@ export class BookNewComponent {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private formBuilder = inject(NonNullableFormBuilder);
-  protected form: FormGroup<BookFormWithAuthors> = this.formBuilder.group({
-    // protected form = this.formBuilder.group({
-    title: ['', [Validators.required]],
-    //author: ['', [Validators.required, validAuthorName]],
-    authors: this.formBuilder.array([this.createAuthorControl()], [Validators.required]),
-    isbn: [
-      '',
-      [Validators.required, Validators.minLength(3)],
-      [uniqueIsbnFactory(this.bookService)]
-    ],
-    cover: ['', []],
-    abstract: [
-      {
-        value: '',
-        disabled: true
-      },
-      []
-    ]
-  });
+  protected form: FormGroup<BookFormWithAuthors> = createBookFormGroup(this.formBuilder, true, this.bookService);
 
-  protected onSubmit($event: any) {
-    if (this.form.invalid) return;
-
-    console.log($event);
-    // Object.keys(this.form.getRawValue())
-    //   .filter(key => key !== 'authors')
-    //   .reduce((acc: Partial<Book>, key: string) => {
-    //     const typedKey = key as keyof Book;
-    //     acc[typedKey] = this.form.getRawValue()[typedKey];
-    //     return acc;
-    //   }, {} as Partial<Book>)
+  protected onSubmit() {
     const rawValue = this.form.getRawValue();
     const newBook: Book = {
       title: rawValue.title,

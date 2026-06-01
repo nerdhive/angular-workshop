@@ -5,13 +5,20 @@ import { ActivatedRoute, Router } from '@angular/router';
 import {
   FormArray,
   FormControl,
-  FormGroup, FormsModule,
-  NonNullableFormBuilder, ReactiveFormsModule,
+  FormGroup,
+  FormsModule,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
   Validators
 } from '@angular/forms';
 import { uniqueIsbnFactory } from '../validators/unique-isbn.validator';
 import { validAuthorName } from '../validators/author.validator';
 import { JsonPipe } from '@angular/common';
+import {
+  BookModificationComponent,
+  createAuthorsFormControl,
+  createBookFormGroup
+} from '../book-modification/book-modification.component';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
@@ -21,10 +28,9 @@ type BookFormWithAuthors = IForm<Omit<Book, 'author'>> & {
   authors: FormArray<FormControl<string>>;
 };
 
-
 @Component({
   selector: 'app-book-edit',
-  imports: [FormsModule, JsonPipe, ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule, BookModificationComponent],
   templateUrl: './book-edit.component.html',
   styleUrl: './book-edit.component.scss'
 })
@@ -33,20 +39,12 @@ export class BookEditComponent {
   protected bookFormSignal = computed(() => {
     const book = this.bookSignal();
     const authors = book.author.split(',');
-    const formGroup = this.formBuilder.group({
-      title: ['', [Validators.required]],
-      authors: this.formBuilder.array<string>([]),
-      isbn: [
-        {
-          value: '',
-          disabled: true
-        },
-        [Validators.required, Validators.minLength(3)],
-        [uniqueIsbnFactory(this.bookService)]
-      ]
-    });
+    const formGroup = createBookFormGroup(this.formBuilder, false, this.bookService);
+
     formGroup.patchValue(book);
-    formGroup.controls.authors.push(authors.map(author => this.createAuthorControl(author)));
+    formGroup.controls.authors.push(
+      authors.map(author => createAuthorsFormControl(this.formBuilder, author))
+    );
 
     return formGroup;
   });
@@ -56,9 +54,7 @@ export class BookEditComponent {
   private route = inject(ActivatedRoute);
   private formBuilder = inject(NonNullableFormBuilder);
 
-  protected onSubmit($event: any) {
-    if (this.bookFormSignal().invalid) return;
-
+  protected onSubmit() {
     const rawValue = this.bookFormSignal().getRawValue();
     const updatedBook: Partial<Book> = {
       title: rawValue.title,
@@ -75,17 +71,5 @@ export class BookEditComponent {
       },
       error: err => console.error('Error creating book:', err)
     });
-  }
-
-  private createAuthorControl(author: string = '') {
-    return this.formBuilder.control(author, [Validators.required, validAuthorName]);
-  }
-
-  protected addAuthor() {
-    this.bookFormSignal().controls.authors.push(this.createAuthorControl());
-  }
-
-  protected removeAuthor($index: number) {
-    this.bookFormSignal().controls.authors.removeAt($index);
   }
 }

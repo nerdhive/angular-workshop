@@ -1,0 +1,76 @@
+<p>book-modification works!</p>
+
+{{ bookFormSignal().status }}
+{{ bookFormSignal().controls.isbn.status }}
+{{ bookFormSignal().value | json }}
+
+<form [formGroup]="bookFormSignal()" (ngSubmit)="onSubmit()">
+  <label class="form-field">
+    <span>ISBN</span>
+    <input [formControlName]="'isbn'" />
+
+    @let isbnFormControl = bookFormSignal().controls.isbn;
+    @if (isbnFormControl.pending) {
+      <small>Validating ISBN...</small>
+    }
+    <!--    {{isbnFormControl.errors | json}}-->
+    @if (isbnFormControl.touched && isbnFormControl.hasError('required')) {
+      <small>Please insert a valid ISBN. </small>
+    }
+    @if (isbnFormControl.touched && isbnFormControl.hasError('minlength')) {
+      @let minLength = isbnFormControl.errors?.['minlength'];
+      <small>Please insert a valid ISBN with at least {{ minLength.requiredLength }} characters. </small>
+    }
+    @if (isbnFormControl.touched && isbnFormControl.hasError('uniqueIsbn')) {
+      @let uniqueIsbn = isbnFormControl.errors?.['uniqueIsbn'];
+      <small>Colliding isbn detected, title "{{ uniqueIsbn.collidingTitle }}"</small>
+    }
+  </label>
+
+  <label class="form-field">
+    <span>Title</span>
+    <input formControlName="title" />
+
+    @if (bookFormSignal().get('title')?.touched && bookFormSignal().get('title')?.hasError('required')) {
+      <small>Please insert a title. </small>
+    }
+  </label>
+
+  <!--  <label class="form-field">-->
+  <!--    <span>Author</span>-->
+  <!--    <input formControlName="author" />-->
+
+  <!--    @let authorFormControl = bookFormSignal().controls.author;-->
+  <!--    {{ authorFormControl.errors | json }}-->
+  <!--    @if (authorFormControl.touched && authorFormControl.hasError('required')) {-->
+  <!--      <small>Please insert a valid author. </small>-->
+  <!--    }-->
+  <!--    @if (authorFormControl.touched && authorFormControl.hasError('invalidAuthor')) {-->
+  <!--      <small>Please use only letters and spaces. </small>-->
+  <!--    }-->
+  <!--  </label>-->
+
+  <ng-container formArrayName="authors">
+    <button type="button" (click)="addAuthor()">Add Author</button>
+    @for (author of bookFormSignal().controls.authors.controls; track $index) {
+      <label class="form-field">
+        <span>Author</span>
+        <input [formControlName]="$index" placeholder="Author" />
+        <button type="button" (click)="removeAuthor($index)">Remove Author</button>
+
+        {{ author.status }}
+        {{ author.errors | json }}
+        @if (author.touched && author.hasError('required')) {
+          <small>Please insert a valid author. </small>
+        }
+        @if (author.touched && author.hasError('invalidAuthor')) {
+          <small>Please use only letters and spaces. </small>
+        }
+      </label>
+    }
+  </ng-container>
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="bookFormSignal().invalid">Save</button>
+  </div>
+</form>
