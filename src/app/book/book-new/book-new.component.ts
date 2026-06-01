@@ -9,6 +9,8 @@ import {
 } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { Book } from '../book';
+import { BookApiService } from '../book-api.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 interface BookForm {
   title: FormControl<string>;
@@ -18,7 +20,7 @@ interface BookForm {
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
-}
+};
 
 @Component({
   selector: 'app-book-new',
@@ -27,11 +29,14 @@ type IForm<T> = {
   styleUrl: './book-new.component.scss'
 })
 export class BookNewComponent {
+  private bookService = inject(BookApiService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private formBuilder = inject(NonNullableFormBuilder);
   protected form: FormGroup<IForm<Book>> = this.formBuilder.group({
     title: ['', [Validators.required]],
     author: ['', [Validators.required]],
-    isbn: ['', [Validators.required]],
+    isbn: ['', [Validators.required, Validators.minLength(3)]],
     cover: ['', []],
     abstract: [
       {
@@ -44,5 +49,15 @@ export class BookNewComponent {
 
   protected onSubmit($event: any) {
     console.log($event);
+    this.bookService.createBook(this.form.getRawValue()).subscribe({
+      next: createdBook => {
+        console.log('Book created:', createdBook);
+
+        this.router.navigate(['..', 'detail', this.form.controls.isbn.value], {
+          relativeTo: this.route
+        });
+      },
+      error: err => console.error('Error creating book:', err)
+    });
   }
 }

@@ -10,8 +10,13 @@
     <input [formControlName]="'isbn'" />
 
     @let isbnFormControl = form.controls.isbn;
+    {{isbnFormControl.errors | json}}
     @if (isbnFormControl.touched && isbnFormControl.hasError('required')){
       <small>Please insert a valid ISBN. </small>
+    }
+    @if (isbnFormControl.touched && isbnFormControl.hasError('minlength')){
+      @let minLength = isbnFormControl.errors?.['minlength'];
+      <small>Please insert a valid ISBN with at least {{minLength.requiredLength}} characters. </small>
     }
   </label>
 

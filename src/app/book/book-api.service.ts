@@ -15,7 +15,7 @@ export class BookApiService {
   getAll(): Observable<Book[]> {
     console.log('getAll');
     return this.httpClient.get<Book[]>(this.baseUrl).pipe(
-      map(books => books.slice(0, 3)),
+      //map(books => books.slice(0, 3)),
       tap(books => console.log('loaded', books))
     );
   }
@@ -31,5 +31,9 @@ export class BookApiService {
         return throwError(() => err);
       })
     );
+  }
+
+  createBook(book: Book): Observable<Book> {
+    return this.httpClient.post<Book>(this.baseUrl, book);
   }
 }
