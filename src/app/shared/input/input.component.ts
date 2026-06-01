@@ -1,16 +1,19 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-input',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './input.component.html',
-  styleUrl: './input.component.scss',
+  styleUrl: './input.component.scss'
 })
 export class InputComponent {
   valueChanged = output<string>();
+  protected control = inject(NonNullableFormBuilder).control('');
 
-  protected valueChange($event: Event) {
-    const value = ($event.target as HTMLInputElement).value;
-    this.valueChanged.emit(value);
+  ngOnInit() {
+    this.control.valueChanges.subscribe(value => {
+      this.valueChanged.emit(value);
+    })
   }
 }

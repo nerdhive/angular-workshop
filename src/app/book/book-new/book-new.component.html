@@ -1,14 +1,27 @@
 <h2>New</h2>
 
+{{form.status}}
+{{form.controls.isbn.status}}
+{{form.value | json}}
+
 <form [formGroup]="form" (ngSubmit)="onSubmit($event)">
   <label class="form-field">
     <span>ISBN</span>
-    <input formControlName="isbn" />
+    <input [formControlName]="'isbn'" />
+
+    @let isbnFormControl = form.controls.isbn;
+    @if (isbnFormControl.touched && isbnFormControl.hasError('required')){
+      <small>Please insert a valid ISBN. </small>
+    }
   </label>
 
   <label class="form-field">
     <span>Title</span>
     <input formControlName="title" />
+
+    @if(form.get('title')?.touched && form.get('title')?.hasError('required')){
+      <small>Please insert a title. </small>
+    }
   </label>
 
   <label class="form-field">
