@@ -22,28 +22,28 @@ import { BookCollectionState } from '../state/book-collection.state';
   styleUrl: './book-detail.component.scss'
 })
 export class BookDetailComponent {
-  private store = inject(Store);
-  private readonly route = inject(ActivatedRoute);
+  // private store = inject(Store);
+  // private readonly route = inject(ActivatedRoute);
+  //
+  // protected isbnSignal = toSignal(
+  //   this.route.params.pipe(
+  //     map(params => params['isbn'] as string)),
+  //   {
+  //     initialValue: ''
+  //   }
+  // );
+  // protected bookSignal2 = computed(() => {
+  //   this.store.selectSnapshot(BookCollectionState.entity(this.isbnSignal()));
+  // });
+  //
+  // public bookSignal = toSignal(
+  //   this.route.params.pipe(
+  //     map(params => params['isbn']),
+  //     map(isbn => this.store.selectSnapshot(BookCollectionState.entity(isbn)))
+  //   )
+  // );
 
-  protected isbnSignal = toSignal(
-    this.route.params.pipe(
-      map(params => params['isbn'] as string)),
-    {
-      initialValue: ''
-    }
-  );
-  protected bookSignal2 = computed(() => {
-    this.store.selectSnapshot(BookCollectionState.entity(this.isbnSignal()));
-  });
-
-  public bookSignal = toSignal(
-    this.route.params.pipe(
-      map(params => params['isbn']),
-      map(isbn => this.store.selectSnapshot(BookCollectionState.entity(isbn)))
-    )
-  );
-
-  //public bookSignal = input.required<Book>({ alias: 'book' });
+  public bookSignal = input.required<Book>({ alias: 'book' });
   //
   // public bookSignal: Signal<Book | null> = toSignal(inject(ActivatedRoute).data.pipe(
   //   map(data => data['book'])
