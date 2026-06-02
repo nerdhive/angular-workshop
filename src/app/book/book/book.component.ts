@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { BookApiService } from '../book-api.service';
+import { Store } from '@ngxs/store';
+import { BookLoadAll } from '../state/book-collection.actions';
 
 @Component({
   selector: 'app-book',
   imports: [RouterOutlet],
   templateUrl: './book.component.html',
-  styleUrl: './book.component.scss',
+  styleUrl: './book.component.scss'
 })
-export class BookComponent {}
+export class BookComponent {
+  private readonly store = inject(Store);
+
+  ngOnInit() {
+    this.store.dispatch(new BookLoadAll());
+  }
+}
