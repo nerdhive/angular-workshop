@@ -1,9 +1,19 @@
-import { ChangeDetectorRef, Component, inject, input, Signal, signal } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  computed,
+  inject,
+  input,
+  Signal,
+  signal
+} from '@angular/core';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
 import { filter, map, switchMap, tap } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Store } from '@ngxs/store';
+import { BookCollectionState } from '../state/book-collection.state';
 
 @Component({
   selector: 'app-book-detail',
@@ -12,7 +22,28 @@ import { toSignal } from '@angular/core/rxjs-interop';
   styleUrl: './book-detail.component.scss'
 })
 export class BookDetailComponent {
-  public bookSignal = input.required<Book>({ alias: 'book' });
+  private store = inject(Store);
+  private readonly route = inject(ActivatedRoute);
+
+  protected isbnSignal = toSignal(
+    this.route.params.pipe(
+      map(params => params['isbn'] as string)),
+    {
+      initialValue: ''
+    }
+  );
+  protected bookSignal2 = computed(() => {
+    this.store.selectSnapshot(BookCollectionState.entity(this.isbnSignal()));
+  });
+
+  public bookSignal = toSignal(
+    this.route.params.pipe(
+      map(params => params['isbn']),
+      map(isbn => this.store.selectSnapshot(BookCollectionState.entity(isbn)))
+    )
+  );
+
+  //public bookSignal = input.required<Book>({ alias: 'book' });
   //
   // public bookSignal: Signal<Book | null> = toSignal(inject(ActivatedRoute).data.pipe(
   //   map(data => data['book'])

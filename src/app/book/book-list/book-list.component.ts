@@ -8,6 +8,8 @@ import { Subscription } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { BookCollectionState } from '../state/book-collection.state';
 
 @Component({
   selector: 'app-book-list',
@@ -16,11 +18,9 @@ import { Router } from '@angular/router';
   styleUrl: './book-list.component.scss',
 })
 export class BookListComponent {
-  private bookApiService = inject(BookApiService);
+  private store = inject(Store);
   private router = inject(Router);
-  protected books = toSignal(this.bookApiService.getAll(), {
-    initialValue: []
-  });
+  protected books = this.store.selectSignal(BookCollectionState.entities);
   protected bookSearchTerm: string = '';
   constructor() {
     console.log('created', this.constructor.name);

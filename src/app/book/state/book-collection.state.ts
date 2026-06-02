@@ -1,4 +1,4 @@
-import { Action, State, StateContext, StateToken } from '@ngxs/store';
+import { Action, createSelector, Selector, State, StateContext, StateToken } from '@ngxs/store';
 import { BookCollectionStateModel } from './book-collection.model';
 import { Injectable } from '@angular/core';
 import { BookLoadAll } from './book-collection.actions';
@@ -47,6 +47,17 @@ export class BookCollectionState {
     ctx.setState({
       ...state,
       entities: books
+    });
+  }
+
+  @Selector()
+  static entities(state: BookCollectionStateModel) {
+    return state.entities;
+  }
+
+  static entity(isbn: string) {
+    return createSelector([BookCollectionState.entities], (books: Book[]) => {
+      return books.find(entity => entity.isbn === isbn);
     });
   }
 }
