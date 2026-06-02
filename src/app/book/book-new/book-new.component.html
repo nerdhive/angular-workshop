@@ -1,3 +1,15 @@
 <h2>New</h2>
 
-<app-book-modification [bookFormSignal]="form" (save)="onSubmit()"></app-book-modification>
+<ul>
+  <li (click)="switchStep(NewBookStep.info)">Info</li>
+  <li (click)="switchStep(NewBookStep.price)">Price</li>
+</ul>
+
+@switch (step()) {
+  @case (NewBookStep.info) {
+    <app-book-modification [bookFormSignal]="form" (save)="onSubmit()"></app-book-modification>
+  }
+  @case (NewBookStep.price) {
+    <p>Price</p>
+  }
+}

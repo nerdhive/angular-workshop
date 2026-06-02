@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { BookLoadAll, BookLoadFavorites } from '../state/book-collection.actions';
 
 @Component({
   selector: 'app-book',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss'
 })

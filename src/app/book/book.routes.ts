@@ -9,6 +9,7 @@ import { bookResolveGuard } from './book-resolve.guard';
 import { BookNewComponent } from './book-new/book-new.component';
 import { BookCollectionState } from './state/book-collection.state';
 import { provideStates } from '@ngxs/store';
+import { NewBookState } from './state/new-book.state';
 
 export const bookRoutes: Routes = [
   {
@@ -22,7 +23,8 @@ export const bookRoutes: Routes = [
       },
       {
         path: 'new',
-        component: BookNewComponent
+        component: BookNewComponent,
+        providers: [provideStates([NewBookState])]
       },
       {
         path: 'detail/:isbn',
