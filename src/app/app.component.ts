@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BookComponent } from './book/book/book.component';
 import { RouterOutlet } from '@angular/router';
 import { NavigationComponent } from './navigation/navigation.component';
+import { Actions } from '@ngxs/store';
 
 @Component({
   selector: 'app-root',
@@ -11,10 +12,15 @@ import { NavigationComponent } from './navigation/navigation.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
+  private readonly actions$ = inject(Actions);
+
   constructor() {
     console.log('created', this.constructor.name);
   }
   ngOnInit() {
+    this.actions$.subscribe(
+      action => console.log('action', action)
+    )
     console.log('ngOnInit', this.constructor.name);
   }
   ngOnDestroy() {

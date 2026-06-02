@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { BookLoadAll } from '../state/book-collection.actions';
+import { BookLoadAll, BookLoadFavorites } from '../state/book-collection.actions';
 
 @Component({
   selector: 'app-book',
@@ -13,6 +13,6 @@ export class BookComponent {
   private readonly store = inject(Store);
 
   ngOnInit() {
-    this.store.dispatch(new BookLoadAll());
+    this.store.dispatch([new BookLoadAll(), new BookLoadFavorites()]);
   }
 }
