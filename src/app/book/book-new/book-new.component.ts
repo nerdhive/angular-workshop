@@ -58,16 +58,4 @@ export class BookNewComponent {
       error: err => console.error('Error creating book:', err)
     });
   }
-
-  private createAuthorControl() {
-    return this.formBuilder.control('', [Validators.required, validAuthorName]);
-  }
-
-  protected addAuthor() {
-    this.form.controls.authors.push(this.createAuthorControl());
-  }
-
-  protected removeAuthor($index: number) {
-    this.form.controls.authors.removeAt($index);
-  }
 }
