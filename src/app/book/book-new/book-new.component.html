@@ -7,7 +7,7 @@
 
 @switch (step()) {
   @case (NewBookStep.info) {
-    <app-book-modification [bookFormSignal]="form" (save)="onSubmit()"></app-book-modification>
+    <app-book-new-info></app-book-new-info>
   }
   @case (NewBookStep.price) {
     <p>Price</p>

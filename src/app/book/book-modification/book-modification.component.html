@@ -4,7 +4,7 @@
 {{ bookFormSignal().controls.isbn.status }}
 {{ bookFormSignal().value | json }}
 
-<form [formGroup]="bookFormSignal()" (ngSubmit)="onSubmit()">
+<form [formGroup]="bookFormSignal()" (ngSubmit)="onSubmit()" ngxsForm="newBook.info">
   <label class="form-field">
     <span>ISBN</span>
     <input [formControlName]="'isbn'" />

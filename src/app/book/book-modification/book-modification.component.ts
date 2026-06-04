@@ -13,6 +13,7 @@ import { uniqueIsbnFactory } from '../validators/unique-isbn.validator';
 import { BookApiService } from '../book-api.service';
 import { validAuthorName } from '../validators/author.validator';
 import { JsonPipe } from '@angular/common';
+import { NgxsFormDirective } from '@ngxs/form-plugin';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
@@ -49,7 +50,7 @@ export function createBookFormGroup(formBuilder: NonNullableFormBuilder, create:
 
 @Component({
   selector: 'app-book-modification',
-  imports: [FormsModule, JsonPipe, ReactiveFormsModule],
+  imports: [FormsModule, JsonPipe, ReactiveFormsModule, NgxsFormDirective],
   templateUrl: './book-modification.component.html',
   styleUrl: './book-modification.component.scss'
 })

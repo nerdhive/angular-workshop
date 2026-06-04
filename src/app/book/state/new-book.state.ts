@@ -1,17 +1,29 @@
 import { Action, Selector, State, StateContext, StateToken } from '@ngxs/store';
 import { NewBookStateModel, NewBookStep } from './new-book.model';
 import { Injectable } from '@angular/core';
-import { NewBookSelectStep } from './new-book.actions';
+import { NewBookSelectStep, NewBookSubmitStep } from './new-book.actions';
 
 export const NEW_BOOK_STATE_TOKEN = new StateToken<NewBookStateModel>('newBook');
 
 const defaults: NewBookStateModel = {
-  step: NewBookStep.info
+  step: NewBookStep.info,
+  info: {
+    model: {
+      isbn: '',
+      title: '',
+      author: '',
+      abstract: '',
+      cover: '',
+    },
+    dirty: false,
+    status: '',
+    errors: {},
+  }
 }
 
 @State<NewBookStateModel>({
   name: NEW_BOOK_STATE_TOKEN,
-  defaults,
+  defaults
 })
 @Injectable()
 export class NewBookState {
@@ -25,5 +37,14 @@ export class NewBookState {
     ctx.patchState({
       step: action.step
     });
+  }
+
+  @Action(NewBookSubmitStep)
+  submitStep(ctx: StateContext<NewBookStateModel>, action: NewBookSubmitStep) {
+    if (action.step === NewBookStep.info) {
+      ctx.patchState({
+        step: NewBookStep.price
+      });
+    }
   }
 }
