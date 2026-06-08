@@ -1,1 +1,3 @@
-<app-book-card [content]="book" (detailClicked)="navigate($event)">Ein Text zwischen den Selector</app-book-card>
+@for (book of books; track book.title) {
+  <app-book-card [content]="book" (detailClicked)="navigate($event)">Ein Text zwischen den Selector</app-book-card>
+}
