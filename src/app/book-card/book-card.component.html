@@ -1,7 +1,7 @@
-<h3 [style]="customStyle">Moby Dick</h3>
-<h4 [style.color]="'green'">Herman Melville</h4>
+<h3 [style]="customStyle">{{content().title}}</h3>
+<h4 [style.color]="'green'">{{content().author}}</h4>
 
 <a href="">Details</a>
-<p>Classic American novel about a white whale.</p>
+<p>{{content().author}}</p>
 
 <ng-content></ng-content>
