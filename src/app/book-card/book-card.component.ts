@@ -4,8 +4,11 @@ import { Component } from '@angular/core';
   selector: 'app-book-card',
   imports: [],
   templateUrl: './book-card.component.html',
-  styleUrl: './book-card.component.scss',
+  styleUrl: './book-card.component.scss'
 })
 export class BookCardComponent {
-
+  protected customStyle = {
+    color: 'red',
+    fontSize: '30px'
+  };
 }
