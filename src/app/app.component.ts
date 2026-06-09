@@ -6,7 +6,7 @@ import { BookComponent } from './book/book/book.component';
   templateUrl: './app.component.html',
   imports: [BookComponent],
   styleUrl: './app.component.scss',
-  // changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   title = 'Generali!';

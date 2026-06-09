@@ -1,16 +1,22 @@
-import { ChangeDetectorRef, Component, inject, input, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal
+} from '@angular/core';
 import { Book } from '../book';
 import { InputComponent } from '../../shared/input/input.component';
 import { BookCardComponent } from '../book-card/book-card.component';
 import { BookFilterPipe } from '../book-filter/book-filter.pipe';
 import { BookApiService } from '../book-api.service';
-import { of, Subscription, switchMap } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
-import { share, tap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-book',
-  imports: [InputComponent, BookCardComponent, BookFilterPipe, AsyncPipe],
+  imports: [InputComponent, BookCardComponent, BookFilterPipe],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss',
   providers: [
@@ -22,15 +28,20 @@ import { share, tap } from 'rxjs/operators';
 })
 export class BookComponent implements OnInit, OnDestroy {
   private readonly bookApiService = inject(BookApiService);
-  private readonly cd = inject(ChangeDetectorRef);
-  protected books$ = of(null).pipe(
-    tap(() => (this.loading = true)),
-    switchMap(() => this.bookApiService.getAll()),
-    share(),
-    tap(() => (this.loading = false))
+  protected books = toSignal(
+    this.bookApiService.getAll().pipe(tap(() => this.loading.set(false))),
+    {
+      initialValue: []
+    }
   );
   protected bookSearchTerm: string = '';
-  protected loading = false;
+  protected loading = signal(true);
+
+  constructor() {
+    effect(() => {
+      console.log('Geladene Bücher', this.books().length);
+    });
+  }
 
   ngOnChanges() {
     console.log('ngOnChanges', this.constructor.name);

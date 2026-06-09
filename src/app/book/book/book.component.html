@@ -1,16 +1,13 @@
 <app-input (valueChanged)="updateBookSearchTerm($event)"></app-input>
 
-@if (loading) {
+@if (loading()) {
   <p>Lade Bücher...</p>
 }
 
-@for (book of books$ | async | bookFilter: bookSearchTerm; track book.isbn) {
+@for (book of books() | bookFilter: bookSearchTerm; track book.isbn) {
   <app-book-card [content]="book" (detailClicked)="navigate($event)">Ein Text zwischen den Selector</app-book-card>
 } @empty {
-  @let books = books$ | async;
-  @if (books === null) {
-    <p>Keine Bücher geladen.</p>
-  } @else if (books.length === 0) {
+  @if (books().length === 0) {
     <p>Keine Bücher auf dem Server gefunden.</p>
   } @else {
     <p>Keine Bücher gefunden.</p>

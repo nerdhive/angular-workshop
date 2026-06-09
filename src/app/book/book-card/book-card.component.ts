@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { Book } from '../book';
 
 @Component({
@@ -13,6 +13,7 @@ export class BookCardComponent {
   };
 
   content = input.required<Book>();
+  upperCasedTitle = computed(() => this.content().title.toUpperCase());
   detailClicked = output<Book>();
 
   protected handleDetailClick(event: PointerEvent) {
