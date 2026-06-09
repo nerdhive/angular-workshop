@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Book } from './book';
+import { Observable, of } from 'rxjs';
 
 @Injectable()
 export class BookApiService {
@@ -25,7 +26,7 @@ export class BookApiService {
     console.log('BookApiService created');
   }
 
-  getAll(): Book[] {
-    return this.books;
+  getAll(): Observable<Book[]> {
+    return of(this.books);
   }
 }

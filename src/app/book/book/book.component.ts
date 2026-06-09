@@ -14,8 +14,16 @@ import { BookApiService } from '../book-api.service';
 })
 export class BookComponent {
   private readonly bookApiService = inject(BookApiService);
-  protected books: Book[] = this.bookApiService.getAll();
+  protected books: Book[] = [];
   protected bookSearchTerm: string = '';
+
+  constructor() {
+    this.bookApiService.getAll().subscribe({
+      next: booksFromApi => {
+        this.books = booksFromApi;
+      }
+    });
+  }
 
   protected navigate($event: Book) {
     console.log($event);
