@@ -1,12 +1,10 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Book } from '../book';
-import { BookApiService } from '../book-api.service';
 
 @Component({
   selector: 'app-book-card',
-  imports: [],
   templateUrl: './book-card.component.html',
-  styleUrl: './book-card.component.scss',
+  styleUrl: './book-card.component.scss'
 })
 export class BookCardComponent {
   protected customStyle = {

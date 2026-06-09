@@ -1,5 +1,9 @@
 <h3 [style]="customStyle">{{content().title}}</h3>
 <h4 [style.color]="'green'">{{content().author}}</h4>
+<h5>{{content().isbn}}</h5>
+
+<!--<img src="{{content().cover}}" alt="">-->
+<img [src]="content().cover" alt="">
 
 <a (click)="handleDetailClick($event)" href="">Details</a>
 <p>{{content().abstract}}</p>

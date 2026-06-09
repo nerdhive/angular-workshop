@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { BookComponent } from './book/book/book.component';
-import { BookApiService } from './book/book-api.service';
 
 @Component({
   selector: 'app-root',
