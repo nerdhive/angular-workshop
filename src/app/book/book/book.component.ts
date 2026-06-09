@@ -1,33 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Book } from '../book';
 import { InputComponent } from '../../shared/input/input.component';
 import { BookCardComponent } from '../book-card/book-card.component';
 import { BookFilterPipe } from '../book-filter/book-filter.pipe';
+import { BookApiService } from '../book-api.service';
 
 @Component({
   selector: 'app-book',
   imports: [InputComponent, BookCardComponent, BookFilterPipe],
   templateUrl: './book.component.html',
-  styleUrl: './book.component.scss'
+  styleUrl: './book.component.scss',
+  providers: [BookApiService]
 })
 export class BookComponent {
-  protected books: Book[] = [
-    {
-      title: 'How to win friends',
-      author: 'Dale Carnegie',
-      abstract: 'How to Win Friends and Influence ...'
-    },
-    {
-      title: 'The Willpower Instinct: How Self-Control Works ...',
-      author: 'Kelly McGonigal',
-      abstract: 'Based on Stanford University ...'
-    },
-    {
-      author: 'Simon Sinek',
-      title: 'Start with WHY',
-      abstract: "START WITH WHY shows that the leaders who've ..."
-    }
-  ];
+  private readonly bookApiService = inject(BookApiService);
+  protected books: Book[] = this.bookApiService.getAll();
   protected bookSearchTerm: string = '';
 
   protected navigate($event: Book) {
