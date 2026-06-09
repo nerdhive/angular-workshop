@@ -22,4 +22,28 @@ export class BookCardComponent {
 
     this.detailClicked.emit(this.content());
   }
+
+  constructor() {
+        console.log('created', this.constructor.name);
+
+  }
+
+  ngOnInit() {
+    console.log('ngOnInit', this.constructor.name);
+  }
+  ngOnChanges(changes: any) {
+    console.log('ngOnChanges', this.constructor.name, changes);
+  }
+  ngDoCheck() {
+    console.log('ngDoCheck', this.constructor.name);
+  }
+  ngAfterViewChecked() {
+    console.log('ngAfterViewChecked', this.constructor.name);
+  }
+  ngAfterViewInit() {
+    console.log('ngAfterViewInit', this.constructor.name);
+  }
+  ngOnDestroy() {
+    console.log('ngOnDestroy', this.constructor.name);
+  }
 }
