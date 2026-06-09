@@ -1,3 +1,5 @@
-@for (book of books; track book.title) {
+<app-input (valueChanged)="updateBookSearchTerm($event)"></app-input>
+
+@for (book of books | bookFilter: bookSearchTerm; track book.title) {
   <app-book-card [content]="book" (detailClicked)="navigate($event)">Ein Text zwischen den Selector</app-book-card>
 }
