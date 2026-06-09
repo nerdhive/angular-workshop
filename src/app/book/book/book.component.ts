@@ -4,11 +4,13 @@ import { InputComponent } from '../../shared/input/input.component';
 import { BookCardComponent } from '../book-card/book-card.component';
 import { BookFilterPipe } from '../book-filter/book-filter.pipe';
 import { BookApiService } from '../book-api.service';
-import { Subscription } from 'rxjs';
+import { of, Subscription, switchMap } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+import { share, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-book',
-  imports: [InputComponent, BookCardComponent, BookFilterPipe],
+  imports: [InputComponent, BookCardComponent, BookFilterPipe, AsyncPipe],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss',
   providers: [
@@ -21,9 +23,14 @@ import { Subscription } from 'rxjs';
 export class BookComponent implements OnInit, OnDestroy {
   private readonly bookApiService = inject(BookApiService);
   private readonly cd = inject(ChangeDetectorRef);
-  protected books: Book[] = [];
+  protected books$ = of(null).pipe(
+    tap(() => (this.loading = true)),
+    switchMap(() => this.bookApiService.getAll()),
+    share(),
+    tap(() => (this.loading = false))
+  );
   protected bookSearchTerm: string = '';
-  private subscription = Subscription.EMPTY;
+  protected loading = false;
 
   ngOnChanges() {
     console.log('ngOnChanges', this.constructor.name);
@@ -39,18 +46,10 @@ export class BookComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     console.log('ngOnDestroy', this.constructor.name);
-    this.subscription.unsubscribe();
   }
 
   ngOnInit(): void {
     console.log('ngOnInit', this.constructor.name);
-
-    this.subscription = this.bookApiService.getAll().subscribe({
-      next: booksFromApi => {
-        this.books = booksFromApi;
-        this.cd.markForCheck();
-      }
-    });
   }
 
   protected navigate($event: Book) {

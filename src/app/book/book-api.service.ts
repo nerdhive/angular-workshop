@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Book } from './book';
-import { Observable } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { delay, Observable } from 'rxjs';
+import { map, tap, share } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable()
@@ -13,7 +13,9 @@ export class BookApiService {
     return this.http.get<Book[]>(this.baseUrl)
       .pipe(
         map(books => books.slice(0, 3)),
-        tap(() => console.log('Books fetched'))
+        tap(() => console.log('Books fetched')),
+                share(),
+        delay(2_000)
       );
   }
 }
