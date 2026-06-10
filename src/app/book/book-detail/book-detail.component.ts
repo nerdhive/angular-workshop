@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, input } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, Injector, input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
@@ -17,6 +17,7 @@ import { BookCardComponent } from '../book-card/book-card.component';
 export class BookDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly bookApiService = inject(BookApiService);
+  private readonly injector = inject(Injector);
 
   protected customStyle = {
     color: 'red',
@@ -24,7 +25,9 @@ export class BookDetailComponent {
   };
 
   bookSignal = toSignal(
-    this.route.params.pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn'])))
+    this.route.params.pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))), {
+      injector: this.injector,
+    }
   );
 
   // book$ = this.route.params.pipe(
