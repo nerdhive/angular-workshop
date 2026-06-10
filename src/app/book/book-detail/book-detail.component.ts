@@ -5,10 +5,11 @@ import { Book } from '../book';
 import { switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { BookCardComponent } from '../book-card/book-card.component';
 
 @Component({
   selector: 'app-book-detail',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, BookCardComponent],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
   providers: [BookApiService]

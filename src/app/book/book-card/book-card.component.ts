@@ -13,6 +13,8 @@ export class BookCardComponent {
   };
 
   content = input.required<Book>();
+  hasDetailsLink = input(true);
+  isBoxedSize = input(true);
   upperCasedTitle = computed(() => this.content().title.toUpperCase());
   detailClicked = output<Book>();
 
@@ -25,8 +27,7 @@ export class BookCardComponent {
   }
 
   constructor() {
-        console.log('created', this.constructor.name);
-
+    console.log('created', this.constructor.name);
   }
 
   ngOnInit() {

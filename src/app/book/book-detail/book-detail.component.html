@@ -1,12 +1,3 @@
 @if (bookSignal(); as book) {
-  <h3 [style]="customStyle">{{ book.title }}</h3>
-  <h4 [style.color]="'green'">{{ book.author }}</h4>
-  <h5>{{ book.isbn }}</h5>
-
-  <!--<img src="{{book.cover}}" alt="">-->
-  <img [src]="book.cover" alt="">
-
-  <p>{{ book.abstract }}</p>
-
-  <ng-content></ng-content>
+  <app-book-card [content]="book" [hasDetailsLink]="false" [isBoxedSize]="false"></app-book-card>
 }
