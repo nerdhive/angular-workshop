@@ -1,14 +1,26 @@
 <h2>New</h2>
 
+{{form.status}}
+
+{{form.value | json}}
+
 <form [formGroup]="form" (ngSubmit)="submit()">
   <label class="form-field">
     <span>ISBN</span>
     <input formControlName="isbn" />
+    @let isbnControl = form.controls.isbn;
+    @if(isbnControl.dirty && isbnControl.hasError('required')) {
+      <small>Please insert a isbn. </small>
+    }
   </label>
 
   <label class="form-field">
     <span>Title</span>
     <input formControlName="title" />
+    @let titleControl = form.controls.title;
+    @if(titleControl.dirty && titleControl.hasError('required')) {
+      <small>Please insert a title. </small>
+    }
   </label>
 
   <label class="form-field">
@@ -19,6 +31,10 @@
   <label class="form-field">
     <span>Author</span>
     <input formControlName="author" />
+    @let authorControl = form.controls.author;
+    @if(authorControl.dirty && authorControl.hasError('required')) {
+      <small>Please insert a author. </small>
+    }
   </label>
 
   <label class="form-field">
