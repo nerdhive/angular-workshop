@@ -4,6 +4,7 @@ import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
 import { switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-book-detail',
@@ -15,16 +16,19 @@ import { AsyncPipe } from '@angular/common';
 export class BookDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly bookApiService = inject(BookApiService);
-  private readonly cd = inject(ChangeDetectorRef);
 
   protected customStyle = {
     color: 'red',
     fontSize: '30px'
   };
 
-  book$ = this.route.params.pipe(
-    switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))
+  bookSignal = toSignal(
+    this.route.params.pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn'])))
   );
+
+  // book$ = this.route.params.pipe(
+  //   switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))
+  // );
 
   ngOnInit() {
     // this.route.params
