@@ -9,7 +9,7 @@ import { BookCardComponent } from '../book-card/book-card.component';
 
 @Component({
   selector: 'app-book-detail',
-  imports: [AsyncPipe, BookCardComponent],
+  imports: [BookCardComponent],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
   providers: [BookApiService]
