@@ -4,6 +4,7 @@ import { BookListComponent } from './book-list/book-list.component';
 import { confirmLeaveGuard } from './confirm-leave.guard';
 import { bookResolveGuard } from './book-resolve.guard';
 import { BookApiService } from './book-api.service';
+import { BookNewComponent } from './book-new/book-new.component';
 
 export const bookRoutes: Routes = [
   {
@@ -19,6 +20,10 @@ export const bookRoutes: Routes = [
       {
         path: 'list',
         component: BookListComponent
+      },
+      {
+        path: 'new',
+        component: BookNewComponent
       },
       {
         path: 'detail/:isbn',
