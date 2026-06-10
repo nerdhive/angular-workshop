@@ -3,10 +3,11 @@ import { ActivatedRoute } from '@angular/router';
 import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
 import { switchMap } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-book-detail',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
   providers: [BookApiService]
@@ -21,15 +22,17 @@ export class BookDetailComponent {
     fontSize: '30px'
   };
 
-  book?: Book;
+  book$ = this.route.params.pipe(
+    switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))
+  );
 
   ngOnInit() {
-    this.route.params
-      .pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn'])))
-      .subscribe(book => {
-        this.book = book;
-        this.cd.detectChanges();
-      });
+    // this.route.params
+    //   .pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn'])))
+    //   .subscribe(book => {
+    //     this.book = book;
+    //     this.cd.detectChanges();
+    //   });
     // this.route.params.subscribe(params => {
     //   console.log(params['isbn']);
     //   const isbn = params['isbn'];
