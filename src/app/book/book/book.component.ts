@@ -13,6 +13,7 @@ import { BookFilterPipe } from '../book-filter/book-filter.pipe';
 import { BookApiService } from '../book-api.service';
 import { tap } from 'rxjs/operators';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book',
@@ -28,6 +29,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class BookComponent implements OnInit, OnDestroy {
   private readonly bookApiService = inject(BookApiService);
+  private readonly router = inject(Router);
   protected books = toSignal(
     this.bookApiService.getAll().pipe(tap(() => this.loading.set(false))),
     {
@@ -65,6 +67,7 @@ export class BookComponent implements OnInit, OnDestroy {
 
   protected navigate($event: Book) {
     console.log($event);
+    this.router.navigate(['/books/detail', $event.isbn]);
   }
 
   protected updateBookSearchTerm(input: string) {

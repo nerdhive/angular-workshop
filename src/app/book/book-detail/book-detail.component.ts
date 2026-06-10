@@ -1,0 +1,35 @@
+import { ChangeDetectorRef, Component, inject, input } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { BookApiService } from '../book-api.service';
+import { Book } from '../book';
+
+@Component({
+  selector: 'app-book-detail',
+  imports: [],
+  templateUrl: './book-detail.component.html',
+  styleUrl: './book-detail.component.scss',
+  providers: [BookApiService]
+})
+export class BookDetailComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly bookApiService = inject(BookApiService);
+  private readonly cd = inject(ChangeDetectorRef);
+
+  protected customStyle = {
+    color: 'red',
+    fontSize: '30px'
+  };
+
+  book?: Book;
+
+  ngOnInit() {
+    this.route.params.subscribe(params => {
+      console.log(params['isbn']);
+      const isbn = params['isbn'];
+      this.bookApiService.getBookByIsbn(isbn).subscribe(book => {
+        this.book = book;
+        this.cd.detectChanges();
+      });
+    });
+  }
+}

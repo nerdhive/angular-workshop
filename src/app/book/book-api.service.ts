@@ -18,4 +18,8 @@ export class BookApiService {
         delay(2_000)
       );
   }
+
+  getBookByIsbn(isbn: string): Observable<Book> {
+    return this.http.get<Book>(`${this.baseUrl}${isbn}`);
+  }
 }
