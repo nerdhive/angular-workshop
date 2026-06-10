@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { BookComponent } from './book/book.component';
 import { BookListComponent } from './book-list/book-list.component';
+import { confirmLeaveGuard } from './confirm-leave.guard';
 
 export const bookRoutes: Routes = [
   {
@@ -19,7 +20,8 @@ export const bookRoutes: Routes = [
       {
         path: 'detail/:isbn',
         loadComponent: () =>
-          import('./book-detail/book-detail.component').then(m => m.BookDetailComponent)
+          import('./book-detail/book-detail.component').then(m => m.BookDetailComponent),
+        canDeactivate: [confirmLeaveGuard]
       }
     ]
   }
