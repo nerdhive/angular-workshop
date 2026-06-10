@@ -20,6 +20,6 @@ export class BookApiService {
   }
 
   getBookByIsbn(isbn: string): Observable<Book> {
-    return this.http.get<Book>(`${this.baseUrl}${isbn}`);
+    return this.http.get<Book>(`${this.baseUrl}${isbn}`).pipe(delay(2_000));
   }
 }

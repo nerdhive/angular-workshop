@@ -12,23 +12,23 @@ import { BookCardComponent } from '../book-card/book-card.component';
   imports: [BookCardComponent],
   templateUrl: './book-detail.component.html',
   styleUrl: './book-detail.component.scss',
-  providers: [BookApiService]
 })
 export class BookDetailComponent {
-  private readonly route = inject(ActivatedRoute);
-  private readonly bookApiService = inject(BookApiService);
-  private readonly injector = inject(Injector);
+  bookSignal = input.required<Book>({alias: 'book'});
+  // private readonly route = inject(ActivatedRoute);
+  // private readonly bookApiService = inject(BookApiService);
+  // private readonly injector = inject(Injector);
 
   protected customStyle = {
     color: 'red',
     fontSize: '30px'
   };
 
-  bookSignal = toSignal(
-    this.route.params.pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))), {
-      injector: this.injector,
-    }
-  );
+  // bookSignal = toSignal(
+  //   this.route.params.pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))), {
+  //     injector: this.injector,
+  //   }
+  // );
 
   // book$ = this.route.params.pipe(
   //   switchMap(params => this.bookApiService.getBookByIsbn(params['isbn']))

@@ -20,12 +20,12 @@ import { Router } from '@angular/router';
   imports: [InputComponent, BookCardComponent, BookFilterPipe],
   templateUrl: './book-list.component.html',
   styleUrl: './book-list.component.scss',
-  providers: [
-    {
-      provide: BookApiService,
-      useClass: BookApiService
-    }
-  ]
+  // providers: [
+  //   {
+  //     provide: BookApiService,
+  //     useClass: BookApiService
+  //   }
+  // ]
 })
 export class BookListComponent implements OnInit, OnDestroy {
   private readonly bookApiService = inject(BookApiService);
