@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, inject, input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BookApiService } from '../book-api.service';
 import { Book } from '../book';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-book-detail',
@@ -23,13 +24,19 @@ export class BookDetailComponent {
   book?: Book;
 
   ngOnInit() {
-    this.route.params.subscribe(params => {
-      console.log(params['isbn']);
-      const isbn = params['isbn'];
-      this.bookApiService.getBookByIsbn(isbn).subscribe(book => {
+    this.route.params
+      .pipe(switchMap(params => this.bookApiService.getBookByIsbn(params['isbn'])))
+      .subscribe(book => {
         this.book = book;
         this.cd.detectChanges();
       });
-    });
+    // this.route.params.subscribe(params => {
+    //   console.log(params['isbn']);
+    //   const isbn = params['isbn'];
+    //   this.bookApiService.getBookByIsbn(isbn).subscribe(book => {
+    //     this.book = book;
+    //     this.cd.detectChanges();
+    //   });
+    // });
   }
 }
