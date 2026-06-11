@@ -13,7 +13,7 @@ export const validAuthorName: ValidatorFn = control => {
 
 // export const validAuthorName = () => validAuthorName;
 //
-// export function validAuthorName() {
+// export function validAuthorName(): ValidatorFn {
 //   return control => {
 //     const value = control.value || null;
 //

@@ -12,7 +12,8 @@ import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { validAuthorName } from '../validAuthorName';
+import { validAuthorName } from '../validators/validAuthorName';
+import { uniqueIsbn } from '../validators/unique-isbn.validator';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
@@ -42,7 +43,7 @@ export class BookNewComponent {
   protected loading = signal(false);
 
   form: FormGroup<DynamicBookForm> = this.formBuilder.group({
-    isbn: ['', [Validators.required, Validators.minLength(3)]],
+    isbn: ['', [Validators.required, Validators.minLength(3)], [uniqueIsbn(this.bookApiService)]],
     author: ['', [Validators.required, validAuthorName]],
     title: ['', [Validators.required]],
     subtitle: [''],
