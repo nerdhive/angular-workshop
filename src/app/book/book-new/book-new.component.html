@@ -36,18 +36,23 @@
   </label>
 
   <label class="form-field">
-    <span>Author</span>
-    <input formControlName="author" />
-    @let authorControl = form.controls.author;
-    {{ authorControl.errors | json }}
-    @if(authorControl.dirty) {
-      @if(authorControl.hasError('required')) {
-        <small>Please insert a author. </small>
+    <span>Authors</span>
+    <ng-container formArrayName="authors">
+      @for (authorControl of form.controls.authors.controls; track authorControl) {
+        <input [formControlName]="$index" />
+        <button type="button" (click)="removeAuthor($index)">-</button>
+        {{ authorControl.errors | json }}
+        @if(authorControl.dirty) {
+          @if(authorControl.hasError('required')) {
+            <small>Please insert a author. </small>
+          }
+          @if(authorControl.hasError('invalidAuthor')) {
+            <small>Der Name eines Autors darf keine Zahlen beinhalten</small>
+          }
+        }
       }
-      @if(authorControl.hasError('invalidAuthor')) {
-        <small>Der Name eines Autors darf keine Zahlen beinhalten</small>
-      }
-    }
+    </ng-container>
+    <button type="button" (click)="addAuthor()">+</button>
   </label>
 
   <label class="form-field">

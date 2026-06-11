@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import {
+  FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -16,10 +17,12 @@ import { validAuthorName } from '../validators/validAuthorName';
 import { uniqueIsbn } from '../validators/unique-isbn.validator';
 
 type IForm<T> = {
-  [K in keyof T]: FormControl<T[K]>;
+  [K in keyof T]: T[K] extends Array<infer U> ? FormArray<FormControl<U>> : FormControl<T[K]>;
 };
 
-type DynamicBookForm = IForm<Omit<Book, 'cover'> & { subtitle: string }>;
+type DynamicBookForm = IForm<
+  Omit<Book, 'cover' | 'author'> & { subtitle: string; authors: string[] }
+>;
 
 interface BookForm {
   isbn: FormControl<string>;
@@ -44,7 +47,7 @@ export class BookNewComponent {
 
   form: FormGroup<DynamicBookForm> = this.formBuilder.group({
     isbn: ['', [Validators.required, Validators.minLength(3)], [uniqueIsbn(this.bookApiService)]],
-    author: ['', [Validators.required, validAuthorName]],
+    authors: this.formBuilder.array([this.createAuthorControl()], [Validators.required]),
     title: ['', [Validators.required]],
     subtitle: [''],
     abstract: ['']
@@ -58,6 +61,7 @@ export class BookNewComponent {
     this.loading.set(true);
     const newBook: Book = {
       ...this.form.getRawValue(),
+      author: this.form.controls.authors.value.join(','),
       cover: ''
     };
     this.bookApiService.createBook(newBook).subscribe({
@@ -74,5 +78,17 @@ export class BookNewComponent {
         this.loading.set(false);
       }
     });
+  }
+
+  private createAuthorControl() {
+    return this.formBuilder.control('', [Validators.required, validAuthorName]);
+  }
+
+  protected removeAuthor($index: number) {
+    this.form.controls.authors.removeAt($index);
+  }
+
+  protected addAuthor() {
+    this.form.controls.authors.push(this.createAuthorControl());
   }
 }
