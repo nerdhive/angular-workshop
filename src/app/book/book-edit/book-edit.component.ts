@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -49,35 +49,40 @@ export class BookEditComponent {
   protected loading = signal(false);
 
   book = input.required<Book>();
-  form: FormGroup<DynamicBookForm> = createBookFormGroup(this.formBuilder, this.bookApiService);
+  form = computed(() => {
+    const formGroup: FormGroup<DynamicBookForm> = createBookFormGroup(
+      this.formBuilder,
+      this.bookApiService
+    );
 
-  ngOnInit() {
     const editBook = {
       ...this.book(),
       authors: this.book().author.split(',')
     };
 
     const authorsControls = editBook.authors.map(() => createAuthorControl(this.formBuilder));
-    this.form.controls.authors.clear();
-    this.form.controls.authors.push(authorsControls);
+    formGroup.controls.authors.clear();
+    formGroup.controls.authors.push(authorsControls);
 
-    this.form.reset(editBook);
-  }
+    formGroup.reset(editBook);
+
+    return formGroup;
+  });
 
   protected submit() {
-    if (this.form.invalid) {
+    if (this.form().invalid) {
       return;
     }
 
     this.loading.set(true);
     const newBook: Book = {
-      ...this.form.getRawValue(),
-      author: this.form.controls.authors.value.join(','),
+      ...this.form().getRawValue(),
+      author: this.form().controls.authors.value.join(','),
       cover: ''
     };
     this.bookApiService.createBook(newBook).subscribe({
       next: () =>
-        this.router.navigate(['..', 'detail', this.form.controls.isbn.value], {
+        this.router.navigate(['..', 'detail', this.form().controls.isbn.value], {
           relativeTo: this.route
         }),
       error: err => {
@@ -92,10 +97,10 @@ export class BookEditComponent {
   }
 
   protected removeAuthor($index: number) {
-    this.form.controls.authors.removeAt($index);
+    this.form().controls.authors.removeAt($index);
   }
 
   protected addAuthor() {
-    this.form.controls.authors.push(createAuthorControl(this.formBuilder));
+    this.form().controls.authors.push(createAuthorControl(this.formBuilder));
   }
 }

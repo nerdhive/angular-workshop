@@ -1,14 +1,14 @@
 <h2>Edit</h2>
 
-{{form.status}}
+{{form().status}}
 
-{{form.value | json}}
+{{form().value | json}}
 
-<form [formGroup]="form" (ngSubmit)="submit()">
+<form [formGroup]="form()" (ngSubmit)="submit()">
   <label class="form-field">
     <span>ISBN</span>
     <input formControlName="isbn" />
-    @let isbnControl = form.controls.isbn;
+    @let isbnControl = form().controls.isbn;
     {{ isbnControl.errors | json }}
     @if(isbnControl.dirty) {
       @if(isbnControl.hasError('required')) {
@@ -24,7 +24,7 @@
   <label class="form-field">
     <span>Title</span>
     <input formControlName="title" />
-    @let titleControl = form.controls.title;
+    @let titleControl = form().controls.title;
     @if(titleControl.dirty && titleControl.hasError('required')) {
       <small>Please insert a title. </small>
     }
@@ -38,7 +38,7 @@
   <label class="form-field">
     <span>Authors</span>
     <ng-container formArrayName="authors">
-      @for (authorControl of form.controls.authors.controls; track authorControl) {
+      @for (authorControl of form().controls.authors.controls; track authorControl) {
         <input [formControlName]="$index" />
         <button type="button" (click)="removeAuthor($index)">-</button>
         {{ authorControl.errors | json }}
@@ -65,7 +65,7 @@
   }
 
   <div class="form-actions">
-    <button type="submit" [disabled]="form.invalid || loading()">
+    <button type="submit" [disabled]="form().invalid || loading()">
       @if(loading()) {
         Saving ...
       } @else {
