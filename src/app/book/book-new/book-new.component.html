@@ -42,7 +42,17 @@
     <input formControlName="abstract" />
   </label>
 
+  @if (loading()) {
+    <p>Saving ...</p>
+  }
+
   <div class="form-actions">
-    <button type="submit" [disabled]="form.invalid">Save</button>
+    <button type="submit" [disabled]="form.invalid || loading()">
+      @if(loading()) {
+        Saving ...
+      } @else {
+        Save
+      }
+    </button>
   </div>
 </form>

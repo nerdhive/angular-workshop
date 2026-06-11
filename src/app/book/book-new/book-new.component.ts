@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -9,12 +9,15 @@ import {
 } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { Book } from '../book';
+import { BookApiService } from '../book-api.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
-}
+};
 
-type DynamicBookForm = IForm<Omit<Book, 'cover'> & {subtitle: string}>;
+type DynamicBookForm = IForm<Omit<Book, 'cover'> & { subtitle: string }>;
 
 interface BookForm {
   isbn: FormControl<string>;
@@ -32,6 +35,10 @@ interface BookForm {
 })
 export class BookNewComponent {
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly bookApiService = inject(BookApiService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  protected loading = signal(false);
 
   form: FormGroup<DynamicBookForm> = this.formBuilder.group({
     isbn: ['', [Validators.required, Validators.minLength(3)]],
@@ -42,6 +49,28 @@ export class BookNewComponent {
   });
 
   protected submit() {
-    console.log(this.form);
+    if (this.form.invalid) {
+      return;
+    }
+
+    this.loading.set(true);
+    const newBook: Book = {
+      ...this.form.getRawValue(),
+      cover: '',
+    }
+    this.bookApiService.createBook(newBook).subscribe({
+      next: () =>
+        this.router.navigate(['..', 'detail', this.form.controls.isbn.value], {
+          relativeTo: this.route
+        }),
+      error: (err) => {
+        if (err instanceof HttpErrorResponse) {
+          console.error('Fehler beim Speichern', err.error);
+        } else {
+          console.error('Unbekannter Fehler', err);
+        }
+        this.loading.set(false);
+      }
+    });
   }
 }

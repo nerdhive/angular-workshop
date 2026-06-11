@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Book } from './book';
-import { delay, Observable } from 'rxjs';
+import { delay, Observable, of, throwError } from 'rxjs';
 import { map, tap, share } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 
@@ -21,5 +21,9 @@ export class BookApiService {
 
   getBookByIsbn(isbn: string): Observable<Book> {
     return this.http.get<Book>(`${this.baseUrl}${isbn}`).pipe(delay(2_000));
+  }
+
+  createBook(book: Book): Observable<Book> {
+    return this.http.post<Book>(this.baseUrl, book).pipe(delay(2_000));
   }
 }
