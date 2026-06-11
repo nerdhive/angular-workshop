@@ -12,6 +12,7 @@ import { Book } from '../book';
 import { BookApiService } from '../book-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { validAuthorName } from '../validAuthorName';
 
 type IForm<T> = {
   [K in keyof T]: FormControl<T[K]>;
@@ -42,7 +43,7 @@ export class BookNewComponent {
 
   form: FormGroup<DynamicBookForm> = this.formBuilder.group({
     isbn: ['', [Validators.required, Validators.minLength(3)]],
-    author: ['', [Validators.required]],
+    author: ['', [Validators.required, validAuthorName]],
     title: ['', [Validators.required]],
     subtitle: [''],
     abstract: ['']
@@ -56,14 +57,14 @@ export class BookNewComponent {
     this.loading.set(true);
     const newBook: Book = {
       ...this.form.getRawValue(),
-      cover: '',
-    }
+      cover: ''
+    };
     this.bookApiService.createBook(newBook).subscribe({
       next: () =>
         this.router.navigate(['..', 'detail', this.form.controls.isbn.value], {
           relativeTo: this.route
         }),
-      error: (err) => {
+      error: err => {
         if (err instanceof HttpErrorResponse) {
           console.error('Fehler beim Speichern', err.error);
         } else {
