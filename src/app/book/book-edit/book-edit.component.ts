@@ -75,12 +75,11 @@ export class BookEditComponent {
     }
 
     this.loading.set(true);
-    const newBook: Book = {
-      ...this.form().getRawValue(),
+    const newBook: Partial<Book> = {
+      ...this.form().value,
       author: this.form().controls.authors.value.join(','),
-      cover: ''
     };
-    this.bookApiService.createBook(newBook).subscribe({
+    this.bookApiService.updateBook(newBook, this.book().isbn).subscribe({
       next: () =>
         this.router.navigate(['..', 'detail', this.form().controls.isbn.value], {
           relativeTo: this.route

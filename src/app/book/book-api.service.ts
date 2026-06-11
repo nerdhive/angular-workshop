@@ -37,4 +37,13 @@ export class BookApiService {
   createBook(book: Book): Observable<Book> {
     return this.http.post<Book>(this.baseUrl, book).pipe(delay(2_000));
   }
+
+  updateBook(book: Partial<Book>, isbn: string): Observable<Book> {
+    return this.http
+      .put<Book>(`${this.baseUrl}${isbn}`, {
+        ...book,
+        isbn
+      })
+      .pipe(delay(2_000));
+  }
 }
