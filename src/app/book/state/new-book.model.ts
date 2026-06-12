@@ -8,6 +8,7 @@ export enum NewBookStep {
 export interface NewBookStateModel {
   step: NewBookStep;
   info: NewBookInfoStep;
+  price: NewBookPriceStep;
 }
 
 export interface NewBookInfoStep {
@@ -19,6 +20,17 @@ export interface NewBookInfoStep {
     abstract: string;
     cover: string;
     numPages: number;
+  };
+  dirty: boolean;
+  status: string;
+  errors: {
+    [key: string]: ValidationErrors | null;
+  };
+}
+
+export interface NewBookPriceStep {
+  model: {
+    price: number;
   };
   dirty: boolean;
   status: string;

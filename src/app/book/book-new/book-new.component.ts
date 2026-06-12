@@ -21,6 +21,7 @@ import { NewBookSelectStep } from '../state/new-book.actions';
 import { NewBookStep } from '../state/new-book.model';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { BookNewInfoComponent } from '../book-new-info/book-new-info.component';
+import { BookNewPriceComponent } from '../book-new-price/book-new-price.component';
 
 @Component({
   selector: 'app-book-new',
@@ -28,7 +29,8 @@ import { BookNewInfoComponent } from '../book-new-info/book-new-info.component';
     ReactiveFormsModule,
     MatButtonToggleGroup,
     MatButtonToggle,
-    BookNewInfoComponent
+    BookNewInfoComponent,
+    BookNewPriceComponent
   ],
   templateUrl: './book-new.component.html',
   styleUrl: './book-new.component.scss'

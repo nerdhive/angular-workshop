@@ -1,0 +1,28 @@
+{{ form().status }}
+
+{{ form().value | json }}
+
+<form [ngxsForm]="'newBook.price'" [formGroup]="form()" (ngSubmit)="submit()">
+  <label class="form-field">
+    <span>Preis</span>
+    <input formControlName="price" />
+    @let priceControl = form().controls.price;
+    {{ priceControl.errors | json }}
+    @if (priceControl.dirty) {
+      @if (priceControl.hasError('required')) {
+        <small>Please insert a price. </small>
+      }
+      @if (priceControl.hasError('min')) {
+        @let priceMin = priceControl.getError('minlength');
+        {{ priceMin |json }}
+        <small>Price must be at least {{ priceMin.min }} €.</small>
+      }
+    }
+  </label>
+
+  <div class="form-actions">
+    <button type="submit">
+      Save
+    </button>
+  </div>
+</form>

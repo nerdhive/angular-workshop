@@ -2,6 +2,7 @@ import { NewBookStateModel, NewBookStep } from './new-book.model';
 import { Injectable } from '@angular/core';
 import { Action, Selector, State, StateContext, StateToken } from '@ngxs/store';
 import { NewBookSelectStep, NewBookSubmitStep } from './new-book.actions';
+import { NewBookCreate } from './book-collection.actions';
 
 export const NEW_BOOK_STATE = new StateToken<NewBookStateModel>('newBook');
 
@@ -15,7 +16,15 @@ const defaults: NewBookStateModel = {
       author: '',
       abstract: '',
       cover: '',
-      numPages: 0
+      numPages: 1000
+    },
+    dirty: false,
+    status: '',
+    errors: {}
+  },
+  price: {
+    model: {
+      price: 0
     },
     dirty: false,
     status: '',
@@ -34,6 +43,11 @@ export class NewBookState {
     return state.step;
   }
 
+  @Selector()
+  static info(state: NewBookStateModel) {
+    return state.info;
+  }
+
   @Action(NewBookSelectStep)
   selectStep(ctx: StateContext<NewBookStateModel>, action: NewBookSelectStep) {
     ctx.patchState({
@@ -44,11 +58,24 @@ export class NewBookState {
   @Action(NewBookSubmitStep)
   submitStep(ctx: StateContext<NewBookStateModel>, action: NewBookSubmitStep) {
     const steps = Object.values(NewBookStep);
+    const currentStep = steps[steps.indexOf(action.step)];
+    if (ctx.getState()[currentStep].status !== 'VALID') {
+      return;
+    }
     const nextStep = steps[steps.indexOf(action.step) + 1];
     if (nextStep) {
       ctx.patchState({
         step: nextStep
       });
+    } else {
+      const data = ctx.getState();
+      ctx.dispatch(new NewBookCreate({
+        title: data.info.model.title,
+        isbn: data.info.model.isbn,
+        author: data.info.model.author,
+        abstract: data.info.model.abstract,
+        cover: data.info.model.cover,
+      }));
     }
   }
 }

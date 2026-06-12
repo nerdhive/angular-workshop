@@ -27,7 +27,7 @@ type IForm<T> = {
 };
 
 type DynamicBookForm = IForm<
-  Omit<Book, 'cover' | 'author'> & { subtitle: string; authors: string[] }
+  Omit<Book, 'cover' | 'author'> & { subtitle: string; authors: string[]; numPages: number }
 >;
 
 interface BookForm {
@@ -58,7 +58,8 @@ export class BookNewInfoComponent {
     authors: this.formBuilder.array([this.createAuthorControl()], [Validators.required]),
     title: ['', [Validators.required]],
     subtitle: [''],
-    abstract: ['']
+    abstract: [''],
+    numPages: [0],
   });
 
   protected selectStep(step: NewBookStep) {
