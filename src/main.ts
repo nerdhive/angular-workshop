@@ -13,7 +13,8 @@ bootstrapApplication(AppComponent, {
     provideZoneChangeDetection(),
     ...appConfig.providers,
     provideStore([], withNgxsReduxDevtoolsPlugin(),
-      //withNgxsFormPlugin(), withNgxsRouterPlugin()
+      withNgxsFormPlugin(),
+      //withNgxsRouterPlugin()
     )
   ]
 }).catch(err => console.error(err));

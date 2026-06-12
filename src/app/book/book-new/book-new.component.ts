@@ -20,88 +20,27 @@ import { NewBookState } from '../state/new-book.state';
 import { NewBookSelectStep } from '../state/new-book.actions';
 import { NewBookStep } from '../state/new-book.model';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
-
-type IForm<T> = {
-  [K in keyof T]: T[K] extends Array<infer U> ? FormArray<FormControl<U>> : FormControl<T[K]>;
-};
-
-type DynamicBookForm = IForm<
-  Omit<Book, 'cover' | 'author'> & { subtitle: string; authors: string[] }
->;
-
-interface BookForm {
-  isbn: FormControl<string>;
-  author: FormControl<string>;
-  title: FormControl<string>;
-  subtitle: FormControl<string>;
-  abstract: FormControl<string>;
-}
+import { BookNewInfoComponent } from '../book-new-info/book-new-info.component';
 
 @Component({
   selector: 'app-book-new',
-  imports: [ReactiveFormsModule, JsonPipe, MatButtonToggleGroup, MatButtonToggle],
+  imports: [
+    ReactiveFormsModule,
+    MatButtonToggleGroup,
+    MatButtonToggle,
+    BookNewInfoComponent
+  ],
   templateUrl: './book-new.component.html',
   styleUrl: './book-new.component.scss'
 })
 export class BookNewComponent {
-  private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly bookApiService = inject(BookApiService);
-  private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly store = inject(Store);
   protected loading = signal(false);
 
   step = this.store.selectSignal(NewBookState.step);
 
-  form: FormGroup<DynamicBookForm> = this.formBuilder.group({
-    isbn: ['', [Validators.required, Validators.minLength(3)], [uniqueIsbn(this.bookApiService)]],
-    authors: this.formBuilder.array([this.createAuthorControl()], [Validators.required]),
-    title: ['', [Validators.required]],
-    subtitle: [''],
-    abstract: ['']
-  });
-
   protected selectStep(step: NewBookStep) {
     this.store.dispatch(new NewBookSelectStep(step));
-  }
-
-  protected submit() {
-    if (this.form.invalid) {
-      return;
-    }
-
-    this.loading.set(true);
-    const newBook: Book = {
-      ...this.form.getRawValue(),
-      author: this.form.controls.authors.value.join(','),
-      cover: ''
-    };
-    this.bookApiService.createBook(newBook).subscribe({
-      next: () =>
-        this.router.navigate(['..', 'detail', this.form.controls.isbn.value], {
-          relativeTo: this.route
-        }),
-      error: err => {
-        if (err instanceof HttpErrorResponse) {
-          console.error('Fehler beim Speichern', err.error);
-        } else {
-          console.error('Unbekannter Fehler', err);
-        }
-        this.loading.set(false);
-      }
-    });
-  }
-
-  private createAuthorControl() {
-    return this.formBuilder.control('', [Validators.required, validAuthorName]);
-  }
-
-  protected removeAuthor($index: number) {
-    this.form.controls.authors.removeAt($index);
-  }
-
-  protected addAuthor() {
-    this.form.controls.authors.push(this.createAuthorControl());
   }
 
   protected readonly NewBookStep = NewBookStep;
