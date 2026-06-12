@@ -15,6 +15,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { validAuthorName } from '../validators/validAuthorName';
 import { uniqueIsbn } from '../validators/unique-isbn.validator';
+import { Store } from '@ngxs/store';
+import { NewBookState } from '../state/new-book.state';
+import { NewBookSelectStep } from '../state/new-book.actions';
+import { NewBookStep } from '../state/new-book.model';
 
 type IForm<T> = {
   [K in keyof T]: T[K] extends Array<infer U> ? FormArray<FormControl<U>> : FormControl<T[K]>;
@@ -43,7 +47,10 @@ export class BookNewComponent {
   private readonly bookApiService = inject(BookApiService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly store = inject(Store);
   protected loading = signal(false);
+
+  step = this.store.selectSignal(NewBookState.step);
 
   form: FormGroup<DynamicBookForm> = this.formBuilder.group({
     isbn: ['', [Validators.required, Validators.minLength(3)], [uniqueIsbn(this.bookApiService)]],
@@ -52,6 +59,10 @@ export class BookNewComponent {
     subtitle: [''],
     abstract: ['']
   });
+
+  protected selectStep(step: NewBookStep) {
+    this.store.dispatch(new NewBookSelectStep(step));
+  }
 
   protected submit() {
     if (this.form.invalid) {
@@ -91,4 +102,6 @@ export class BookNewComponent {
   protected addAuthor() {
     this.form.controls.authors.push(this.createAuthorControl());
   }
+
+  protected readonly NewBookStep = NewBookStep;
 }

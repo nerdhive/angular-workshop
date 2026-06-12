@@ -7,6 +7,7 @@ import { BookApiService } from './book-api.service';
 import { BookNewComponent } from './book-new/book-new.component';
 import { provideStates } from '@ngxs/store';
 import { BookCollectionState } from './state/book-collection.state';
+import { NewBookState } from './state/new-book.state';
 
 export const bookRoutes: Routes = [
   {
@@ -25,7 +26,8 @@ export const bookRoutes: Routes = [
       },
       {
         path: 'new',
-        component: BookNewComponent
+        component: BookNewComponent,
+        providers: [provideStates([NewBookState])]
       },
       {
         path: 'detail/:isbn',
