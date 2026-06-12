@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Action, State, StateContext, StateToken } from '@ngxs/store';
+import { Action, createSelector, Selector, State, StateContext, StateToken } from '@ngxs/store';
 import { BookCollectionStateModel } from './book-collection.model';
 import { Book } from '../book';
 import { BookLoadAll } from './book-collection.actions';
 
 const books: Book[] = [
   {
-    title: 'Java Web Scraping Handbook',
+    title: 'Java Web Scraping Handbook v2',
     isbn: '1001606140805',
     abstract:
       'Web scraping or crawling is the art of fetching data from a third party website by downloading and parsing the HTML code to extract the data you want. It can be hard. From bad HTML code to heavy Javascript use and anti-bot techniques, it is often tricky. Lots of companies use it to obtain knowledge ...',
@@ -41,6 +41,17 @@ export const BOOK_COLLECTION_STATE = new StateToken<BookCollectionStateModel>('b
 })
 @Injectable()
 export class BookCollectionState {
+  @Selector()
+  static entities(state: BookCollectionStateModel) {
+    return state.entities;
+  }
+
+  static entity(isbn: string) {
+    return createSelector([BookCollectionState.entities], (books: Book[]) => {
+      return books.find(entity => entity.isbn === isbn);
+    });
+  }
+
   @Action(BookLoadAll)
   loadAll(ctx: StateContext<BookCollectionStateModel>) {
     const state = ctx.getState();

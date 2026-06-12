@@ -14,6 +14,8 @@ import { BookApiService } from '../book-api.service';
 import { tap } from 'rxjs/operators';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { BookCollectionState } from '../state/book-collection.state';
 
 @Component({
   selector: 'app-book',
@@ -28,14 +30,9 @@ import { Router } from '@angular/router';
   // ]
 })
 export class BookListComponent implements OnInit, OnDestroy {
-  private readonly bookApiService = inject(BookApiService);
   private readonly router = inject(Router);
-  protected books = toSignal(
-    this.bookApiService.getAll().pipe(tap(() => this.loading.set(false))),
-    {
-      initialValue: []
-    }
-  );
+  private readonly store = inject(Store);
+  protected books = this.store.selectSignal(BookCollectionState.entities);
   protected bookSearchTerm: string = '';
   protected loading = signal(true);
 
