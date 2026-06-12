@@ -5,12 +5,14 @@ import { confirmLeaveGuard } from './confirm-leave.guard';
 import { bookResolveGuard } from './book-resolve.guard';
 import { BookApiService } from './book-api.service';
 import { BookNewComponent } from './book-new/book-new.component';
+import { provideStates } from '@ngxs/store';
+import { BookCollectionState } from './state/book-collection.state';
 
 export const bookRoutes: Routes = [
   {
     path: '',
     component: BookComponent,
-    providers: [BookApiService],
+    providers: [BookApiService, provideStates([BookCollectionState])],
     children: [
       {
         path: '',
