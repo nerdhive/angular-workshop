@@ -6,80 +6,85 @@
 
 {{form.value | json}}
 
-<button type="button" (click)="selectStep(NewBookStep.info)">Info</button>
-<button type="button" (click)="selectStep(NewBookStep.price)">Price</button>
+<mat-button-toggle-group [value]="step()" (change)="selectStep($event.value)">
+  <mat-button-toggle [value]="NewBookStep.info">Info</mat-button-toggle>
+  <mat-button-toggle [value]="NewBookStep.price">Price</mat-button-toggle>
+</mat-button-toggle-group>
 
-@if (step() === NewBookStep.info) {
-  <form [formGroup]="form" (ngSubmit)="submit()">
-    <label class="form-field">
-      <span>ISBN</span>
-      <input formControlName="isbn" />
-      @let isbnControl = form.controls.isbn;
-      {{ isbnControl.errors | json }}
-      @if(isbnControl.dirty) {
-        @if(isbnControl.hasError('required')) {
-          <small>Please insert a isbn. </small>
-        }
-        @if(isbnControl.hasError('minlength')) {
-          @let isbnMinLength = isbnControl.getError('minlength');
-          <small>ISBN must be at least {{isbnMinLength.requiredLength}} characters long. Actual length: {{isbnMinLength.actualLength}}</small>
-        }
-      }
-    </label>
-
-    <label class="form-field">
-      <span>Title</span>
-      <input formControlName="title" />
-      @let titleControl = form.controls.title;
-      @if(titleControl.dirty && titleControl.hasError('required')) {
-        <small>Please insert a title. </small>
-      }
-    </label>
-
-    <label class="form-field">
-      <span>Subtitle</span>
-      <input formControlName="subtitle" />
-    </label>
-
-    <label class="form-field">
-      <span>Authors</span>
-      <ng-container formArrayName="authors">
-        @for (authorControl of form.controls.authors.controls; track authorControl) {
-          <input [formControlName]="$index" />
-          <button type="button" (click)="removeAuthor($index)">-</button>
-          {{ authorControl.errors | json }}
-          @if(authorControl.dirty) {
-            @if(authorControl.hasError('required')) {
-              <small>Please insert a author. </small>
-            }
-            @if(authorControl.hasError('invalidAuthor')) {
-              <small>Der Name eines Autors darf keine Zahlen beinhalten</small>
-            }
+@switch (step()) {
+  @case (NewBookStep.info) {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="form-field">
+        <span>ISBN</span>
+        <input formControlName="isbn" />
+        @let isbnControl = form.controls.isbn;
+        {{ isbnControl.errors | json }}
+        @if(isbnControl.dirty) {
+          @if(isbnControl.hasError('required')) {
+            <small>Please insert a isbn. </small>
+          }
+          @if(isbnControl.hasError('minlength')) {
+            @let isbnMinLength = isbnControl.getError('minlength');
+            <small>ISBN must be at least {{isbnMinLength.requiredLength}} characters long. Actual length: {{isbnMinLength.actualLength}}</small>
           }
         }
-      </ng-container>
-      <button type="button" (click)="addAuthor()">+</button>
-    </label>
+      </label>
 
-    <label class="form-field">
-      <span>Abstract</span>
-      <input formControlName="abstract" />
-    </label>
-
-    @if (loading()) {
-      <p>Saving ...</p>
-    }
-
-    <div class="form-actions">
-      <button type="submit" [disabled]="form.invalid || loading()">
-        @if(loading()) {
-          Saving ...
-        } @else {
-          Save
+      <label class="form-field">
+        <span>Title</span>
+        <input formControlName="title" />
+        @let titleControl = form.controls.title;
+        @if(titleControl.dirty && titleControl.hasError('required')) {
+          <small>Please insert a title. </small>
         }
-      </button>
-    </div>
-  </form>
-} @else if (step() === NewBookStep.price) {
-  <p>Price form placeholder</p>
+      </label>
+
+      <label class="form-field">
+        <span>Subtitle</span>
+        <input formControlName="subtitle" />
+      </label>
+
+      <label class="form-field">
+        <span>Authors</span>
+        <ng-container formArrayName="authors">
+          @for (authorControl of form.controls.authors.controls; track authorControl) {
+            <input [formControlName]="$index" />
+            <button type="button" (click)="removeAuthor($index)">-</button>
+            {{ authorControl.errors | json }}
+            @if(authorControl.dirty) {
+              @if(authorControl.hasError('required')) {
+                <small>Please insert a author. </small>
+              }
+              @if(authorControl.hasError('invalidAuthor')) {
+                <small>Der Name eines Autors darf keine Zahlen beinhalten</small>
+              }
+            }
+          }
+        </ng-container>
+        <button type="button" (click)="addAuthor()">+</button>
+      </label>
+
+      <label class="form-field">
+        <span>Abstract</span>
+        <input formControlName="abstract" />
+      </label>
+
+      @if (loading()) {
+        <p>Saving ...</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid || loading()">
+          @if(loading()) {
+            Saving ...
+          } @else {
+            Save
+          }
+        </button>
+      </div>
+    </form>
+  }
+  @case (NewBookStep.price) {
+    <p>Price form placeholder</p>
+  }
 }

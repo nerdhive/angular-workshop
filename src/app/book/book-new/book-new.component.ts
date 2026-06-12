@@ -19,6 +19,7 @@ import { Store } from '@ngxs/store';
 import { NewBookState } from '../state/new-book.state';
 import { NewBookSelectStep } from '../state/new-book.actions';
 import { NewBookStep } from '../state/new-book.model';
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 
 type IForm<T> = {
   [K in keyof T]: T[K] extends Array<infer U> ? FormArray<FormControl<U>> : FormControl<T[K]>;
@@ -38,7 +39,7 @@ interface BookForm {
 
 @Component({
   selector: 'app-book-new',
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule, JsonPipe, MatButtonToggleGroup, MatButtonToggle],
   templateUrl: './book-new.component.html',
   styleUrl: './book-new.component.scss'
 })
