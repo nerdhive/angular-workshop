@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavigationComponent } from './navigation/navigation.component';
+import { Actions } from '@ngxs/store';
 
 @Component({
   selector: 'app-root',
@@ -10,10 +11,12 @@ import { NavigationComponent } from './navigation/navigation.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
+  private actions = inject(Actions)
   title = 'Generali!';
 
   ngOnInit() {
     console.log('ngOnInit', this.constructor.name);
+    this.actions.subscribe(action => console.log('action', action));
   }
   ngOnChanges() {
     console.log('ngOnChanges', this.constructor.name);

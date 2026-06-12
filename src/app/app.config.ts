@@ -4,5 +4,12 @@ import { provideRouter, withComponentInputBinding, withDebugTracing } from '@ang
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideHttpClient(), provideRouter(routes, withDebugTracing(), withComponentInputBinding())]
+  providers: [
+    provideHttpClient(),
+    provideRouter(
+      routes,
+      // withDebugTracing(),
+      withComponentInputBinding()
+    )
+  ]
 };
